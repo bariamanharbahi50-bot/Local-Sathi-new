@@ -12,7 +12,7 @@ app.get('/', (req, res) => {
       <title>TOLIYO Live Patch Test</title>
 
       <!-- 👇 यहाँ अपनी TOLIYO GUARD की 1-लाइन स्क्रिप्ट पेस्ट करें 👇 -->
-      <script src="https://onrender.comी_GUARD_KEY"></script>
+      <script src="https://toliyo-base-1.onrender.com/guard.js?key=tly_guard_5941d4fbef486a694a3287e7"></script>
 
       <style>
         body {
