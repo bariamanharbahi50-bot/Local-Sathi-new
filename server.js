@@ -64,7 +64,7 @@ app.get('/', (req, res) => {
 app.get('/api/test', (req, res) => {
   res.json({ message: '✅ बैकएंड API सही काम कर रहा है!' });
 });
-
 app.listen(PORT, () => {
-  console.log(\`Server running on port \${PORT}\`);
+  console.log(`Server running on port ${PORT}`);
 });
+
