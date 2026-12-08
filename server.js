@@ -9,7 +9,11 @@ app.get('/', (req, res) => {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Render Test App</title>
+      <title>TOLIYO Live Patch Test</title>
+
+      <!-- 👇 यहाँ अपनी TOLIYO GUARD की 1-लाइन स्क्रिप्ट पेस्ट करें 👇 -->
+      <script src="https://onrender.comी_GUARD_KEY"></script>
+
       <style>
         body {
           font-family: system-ui, sans-serif;
@@ -20,51 +24,69 @@ app.get('/', (req, res) => {
           align-items: center;
           height: 100vh;
           margin: 0;
+          padding: 16px;
         }
         .box {
           background: #1e293b;
-          padding: 30px;
-          border-radius: 12px;
+          padding: 28px;
+          border-radius: 14px;
           text-align: center;
-          box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+          max-width: 420px;
+          box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+          border: 1px solid #334155;
         }
         button {
-          background: #38bdf8;
-          color: #0f172a;
+          background: #ef4444;
+          color: #ffffff;
           border: none;
-          padding: 10px 20px;
+          padding: 12px 20px;
           font-size: 16px;
           font-weight: bold;
           border-radius: 8px;
           cursor: pointer;
-          margin-top: 15px;
+          margin-top: 16px;
+          width: 100%;
+        }
+        #log {
+          margin-top: 16px;
+          padding: 12px;
+          border-radius: 8px;
+          background: #0f172a;
+          font-size: 14px;
+          color: #cbd5e1;
         }
       </style>
     </head>
     <body>
       <div class="box">
-        <h1>🚀 Render टेस्ट ऐप लाइव है!</h1>
-        <p>GitHub से Render पर डिप्लॉयमेंट सफल रहा।</p>
-        <button onclick="checkApi()">सर्वर टेस्ट करें</button>
-        <p id="status" style="color: #4ade80; margin-top: 15px;"></p>
+        <h2>🧪 TOLIYO Self-Heal टेस्ट</h2>
+        <p>नीचे दिए गए बटन को दबाकर वेबसाइट में असली एरर (Crash) पैदा करें:</p>
+        
+        <button onclick="triggerCheckoutBug()">💥 Checkout Bug चलाएं</button>
+        
+        <div id="log">स्थिति: टेस्ट के लिए तैयार...</div>
       </div>
 
       <script>
-        async function checkApi() {
-          const res = await fetch('/api/test');
-          const data = await res.json();
-          document.getElementById('status').innerText = data.message;
+        function triggerCheckoutBug() {
+          document.getElementById('log').innerHTML = '⚠️ <span style="color:#f87171;">असली एरर आया है! अब TOLIYO डैशबोर्ड चेक करें।</span>';
+          // यह जानबूझकर एक असली JavaScript Runtime Error पैदा करेगा
+          const cart = undefined;
+          console.log(cart.totalPrice); 
         }
+
+        // अगर TOLIYO पैच ने एरर को रोक लिया, तो यह संदेश दिखेगा
+        window.addEventListener('error', function(e) {
+          if (e.defaultPrevented) {
+            document.getElementById('log').innerHTML = '🛡️ <span style="color:#4ade80; font-weight:bold;">TOLIYO Live Patch ने क्रैश को रोक दिया! वेबसाइट सुरक्षित है।</span>';
+          }
+        });
       </script>
     </body>
     </html>
   `);
 });
 
-app.get('/api/test', (req, res) => {
-  res.json({ message: '✅ बैकएंड API सही काम कर रहा है!' });
-});
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(\`Test site running on port \${PORT}\`);
 });
-
